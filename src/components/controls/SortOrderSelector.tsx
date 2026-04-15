@@ -15,8 +15,8 @@ export const SortOrderSelector: React.FC<SortOrderSelectorProps> = ({
   onOrderChange,
 }) => {
   return (
-    <div className="bg-gray-800 p-3 rounded-lg border border-gray-700">
-      <label className="text-sm font-semibold text-gray-300 block mb-2">
+    <div className="dark:bg-gray-800 bg-gray-50 p-3 rounded-lg border dark:border-gray-700 border-gray-200">
+      <label className="text-sm font-semibold dark:text-gray-300 text-gray-700 block mb-2">
         📊 Sort Order
       </label>
       <div className="flex gap-2">
@@ -25,7 +25,7 @@ export const SortOrderSelector: React.FC<SortOrderSelectorProps> = ({
           className={`flex-1 px-3 py-2 rounded-lg font-medium text-sm transition-all ${
             order === 'ascending'
               ? 'bg-indigo-600 text-white border-indigo-500 border'
-              : 'bg-gray-700 text-gray-300 border border-gray-600 hover:bg-gray-600'
+              : 'bg-gray-700 dark:text-gray-300 text-gray-700 border border-gray-600 hover:bg-gray-600'
           }`}
         >
           ⬆️ Ascending
@@ -35,7 +35,7 @@ export const SortOrderSelector: React.FC<SortOrderSelectorProps> = ({
           className={`flex-1 px-3 py-2 rounded-lg font-medium text-sm transition-all ${
             order === 'descending'
               ? 'bg-indigo-600 text-white border-indigo-500 border'
-              : 'bg-gray-700 text-gray-300 border border-gray-600 hover:bg-gray-600'
+              : 'bg-gray-700 dark:text-gray-300 text-gray-700 border border-gray-600 hover:bg-gray-600'
           }`}
         >
           ⬇️ Descending

@@ -19,8 +19,8 @@ export const SpeedSlider: React.FC<SpeedSliderProps> = ({
   max = 10,
 }) => {
   return (
-    <div className="flex items-center gap-4 bg-gray-800 p-3 rounded-lg border border-gray-700">
-      <label className="text-sm font-semibold text-gray-300 whitespace-nowrap">
+    <div className="flex items-center gap-4 dark:bg-gray-800 bg-gray-50 p-3 rounded-lg border dark:border-gray-700 border-gray-200">
+      <label className="text-sm font-semibold dark:text-gray-300 text-gray-700 whitespace-nowrap">
         Speed:
       </label>
       <input

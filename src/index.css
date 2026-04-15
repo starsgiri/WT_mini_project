@@ -20,7 +20,7 @@
   }
 
   .bar-label {
-    @apply text-xs font-semibold fill-white;
+    @apply text-xs font-semibold dark:fill-white fill-gray-800;
   }
 
   .complexity-chip {
@@ -48,6 +48,6 @@
   }
 
   .algorithm-button:not(.active) {
-    @apply bg-gray-800 text-gray-300 hover:bg-gray-700;
+    @apply dark:bg-gray-800 bg-gray-200 dark:text-gray-300 text-gray-700 dark:hover:bg-gray-700 hover:bg-gray-300;
   }
 }

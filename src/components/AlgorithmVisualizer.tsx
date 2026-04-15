@@ -87,6 +87,17 @@ export const AlgorithmVisualizer: React.FC = () => {
     }
   }, [currentFrameIndex, currentFrame, dispatch]);
 
+  const [isDarkMode, setIsDarkMode] = React.useState(true);
+
+  // Sync mode to document completely
+  useEffect(() => {
+    if (isDarkMode) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [isDarkMode]);
+
   const handleGenerateNewArray = () => {
     const newArray = generateRandomArray(state.arraySize);
     dispatch({ type: 'SET_INPUT_ARRAY', payload: newArray });
@@ -137,15 +148,24 @@ export const AlgorithmVisualizer: React.FC = () => {
   };
 
   return (
-    <div className="w-full h-screen bg-gray-950 text-white overflow-hidden flex flex-col">
+    <div className="w-full h-screen dark:bg-gray-950 bg-gray-50 text-gray-900 dark:text-white overflow-hidden flex flex-col transition-colors duration-300">
       {/* Header */}
-      <div className="bg-gradient-to-r from-gray-900 to-gray-850 border-b border-gray-700 p-6">
-        <h1 className="text-4xl font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
-          Algorithm Visualizer
-        </h1>
-        <p className="text-gray-400 mt-2">
-          Interactive step-by-step visualization of classic algorithms
-        </p>
+      <div className="dark:bg-gradient-to-r dark:from-gray-900 dark:to-gray-850 bg-gradient-to-r from-blue-50 to-indigo-50 border-b dark:border-gray-700 border-gray-200 p-6 flex justify-between items-center">
+        <div>
+          <h1 className="text-4xl font-bold bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">
+            Algorithm Visualizer
+          </h1>
+          <p className="dark:text-gray-400 text-gray-600 mt-2">
+            Interactive step-by-step visualization of classic algorithms
+          </p>
+        </div>
+        <button
+          onClick={() => setIsDarkMode(!isDarkMode)}
+          className="p-2 rounded-full dark:bg-gray-800 bg-white border dark:border-gray-700 border-gray-300 shadow-sm hover:shadow-md transition-all text-xl"
+          title="Toggle Dark/Light Mode"
+        >
+          {isDarkMode ? '☀️' : '🌙'}
+        </button>
       </div>
 
       {/* Main content */}
@@ -217,35 +237,70 @@ export const AlgorithmVisualizer: React.FC = () => {
         </div>
 
         {/* Center/Right - Visualizer */}
-        <div className="flex-1 flex flex-col gap-6 overflow-y-auto">
-          {/* Visualizer */}
-          <div className="flex-1">{renderVisualizer()}</div>
+        <div className="flex-1 flex flex-col gap-4 overflow-y-auto">
+          
+          {/* Top Panel: Stats + Controls */}
+          {currentFrame && (
+            <div className="flex flex-col gap-4 dark:bg-gray-900 bg-white p-4 rounded-xl border dark:border-gray-700 border-gray-200 shadow-md transition-colors 
+duration-300">
+              {/* Stats row */}
+              <div className="flex justify-between items-center gap-4 text-sm w-full">
+                <div className="flex-1 dark:bg-gray-800 bg-blue-50 p-4 rounded-lg border dark:border-gray-700 border-blue-100 flex flex-col items-center justify-center transition-colors">
+                  <p className="dark:text-gray-400 text-gray-500 text-xs font-semibold tracking-widest mb-1">COMPARISONS</p>
+                  <p className="text-3xl font-extrabold text-indigo-500">
+                    {currentFrame.stats.comparisons}
+                  </p>
+                </div>
+                {algorithmMeta?.category === 'sorting' && (
+                  <div className="flex-1 dark:bg-gray-800 bg-blue-50 p-4 rounded-lg border dark:border-gray-700 border-blue-100 flex flex-col items-center justify-center transition-colors">
+                    <p className="dark:text-gray-400 text-gray-500 text-xs font-semibold tracking-widest mb-1">SWAPS</p>
+                    <p className="text-3xl font-extrabold text-blue-500">
+                      {currentFrame.stats.swaps}
+                    </p>
+                  </div>
+                )}
+                <div className="flex-1 dark:bg-gray-800 bg-blue-50 p-4 rounded-lg border dark:border-gray-700 border-blue-100 flex flex-col items-center justify-center transition-colors">
+                  <p className="dark:text-gray-400 text-gray-500 text-xs font-semibold tracking-widest mb-1">ACCESSES</p>
+                  <p className="text-3xl font-extrabold text-emerald-500">
+                    {currentFrame.stats.accesses}
+                  </p>
+                </div>
+              </div>
 
-          {/* Control Bar */}
-          <ControlBar
-            isPlaying={isPlaying}
-            onPlay={play}
-            onPause={pause}
-            onStep={step}
-            onReset={reset}
-            onGenerateNew={handleGenerateNewArray}
-            currentFrameIndex={currentFrameIndex}
-            totalFrames={totalFrames}
-          />
+              {/* Control Bar */}
+              <ControlBar
+                isPlaying={isPlaying}
+                onPlay={play}
+                onPause={pause}
+                onStep={step}
+                onReset={reset}
+                onGenerateNew={handleGenerateNewArray}
+                currentFrameIndex={currentFrameIndex}
+                totalFrames={totalFrames}
+              />
+            </div>
+          )}
+
+          {/* Visualizer Graph */}
+          <div className="flex-1 min-h-[400px] flex rounded-xl overflow-hidden shadow-inner dark:bg-gray-950 bg-gray-50 border dark:border-gray-700 border-gray-300 transition-colors duration-300">
+            <div className="w-full relative h-full"> 
+               {renderVisualizer()}
+            </div>
+          </div>
         </div>
       </div>
 
       {/* Progress indicator at bottom */}
-      <div className="bg-gray-900 border-t border-gray-700 px-6 py-3">
-        <div className="flex items-center justify-between text-sm text-gray-400">
+      <div className="dark:bg-gray-900 bg-gray-100 border-t dark:border-gray-700 border-gray-300 px-6 py-3 mt-auto transition-colors duration-300">
+        <div className="flex items-center justify-between text-sm dark:text-gray-400 text-gray-600 font-medium">
           <span>
-            Algorithm: <span className="text-indigo-400 font-semibold">{algorithmMeta?.name}</span>
+            Algorithm: <span className="dark:text-indigo-400 text-indigo-600 font-bold">{algorithmMeta?.name}</span>
           </span>
           <span>
-            Frame: <span className="text-indigo-400 font-semibold">{currentFrameIndex + 1}/{totalFrames}</span>
+            Frame: <span className="dark:text-indigo-400 text-indigo-600 font-bold">{currentFrameIndex + 1}/{totalFrames}</span>
           </span>
           <span>
-            Array Size: <span className="text-indigo-400 font-semibold">{state.arraySize}</span>
+            Array Size: <span className="dark:text-indigo-400 text-indigo-600 font-bold">{state.arraySize}</span>
           </span>
         </div>
       </div>

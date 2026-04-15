@@ -43,8 +43,8 @@ export const AlgorithmSelector: React.FC<AlgorithmSelectorProps> = ({
   };
 
   return (
-    <div className="flex flex-col gap-2 bg-gray-900 p-4 rounded-lg border border-gray-700">
-      <h3 className="text-sm font-semibold text-gray-300 uppercase tracking-wide">
+    <div className="flex flex-col gap-2 dark:bg-gray-900 bg-white p-4 rounded-lg border dark:border-gray-700 border-gray-200">
+      <h3 className="text-sm font-semibold dark:text-gray-300 text-gray-700 uppercase tracking-wide">
         Algorithms
       </h3>
 
@@ -57,12 +57,12 @@ export const AlgorithmSelector: React.FC<AlgorithmSelectorProps> = ({
                   expandedCategory === category ? null : category
                 )
               }
-              className="w-full flex items-center justify-between px-3 py-2 bg-gray-800 hover:bg-gray-700 rounded-lg transition-all text-sm font-semibold text-gray-200"
+              className="w-full flex items-center justify-between px-3 py-2 dark:bg-gray-800 bg-gray-50 dark:hover:bg-gray-700 hover:bg-gray-200 rounded-lg transition-all text-sm font-semibold dark:text-gray-200 text-gray-800"
             >
               <span>
                 {categoryIcons[category as keyof typeof categoryIcons]} {category.charAt(0).toUpperCase() + category.slice(1)}
               </span>
-              <span className="text-xs text-gray-400">
+              <span className="text-xs dark:text-gray-400 text-gray-600">
                 {expandedCategory === category ? '▼' : '▶'}
               </span>
             </button>
@@ -76,7 +76,7 @@ export const AlgorithmSelector: React.FC<AlgorithmSelectorProps> = ({
                     className={`algorithm-button w-full text-left text-sm py-2 px-3 rounded ${
                       selectedAlgorithmId === algo.id
                         ? 'active'
-                        : 'bg-gray-800 text-gray-300 hover:bg-gray-700'
+                        : 'dark:bg-gray-800 bg-gray-50 dark:text-gray-300 text-gray-700 dark:hover:bg-gray-700 hover:bg-gray-200'
                     }`}
                   >
                     {algo.name}

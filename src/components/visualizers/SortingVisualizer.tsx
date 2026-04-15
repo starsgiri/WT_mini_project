@@ -21,8 +21,8 @@ export const SortingVisualizer: React.FC<SortingVisualizerProps> = ({
 }) => {
   if (!frame) {
     return (
-      <div className="w-full h-80 bg-gray-900 rounded-lg flex items-center justify-center border border-gray-700">
-        <p className="text-gray-400">No animation data</p>
+      <div className="w-full h-80 dark:bg-gray-900 bg-white rounded-lg flex items-center justify-center border dark:border-gray-700 border-gray-200">
+        <p className="dark:text-gray-400 text-gray-500">No animation data</p>
       </div>
     );
   }
@@ -44,11 +44,13 @@ export const SortingVisualizer: React.FC<SortingVisualizerProps> = ({
   };
 
   return (
-    <div className="flex flex-col gap-4 bg-gray-900 rounded-lg p-6 border border-gray-700">
+    <div className="flex flex-col gap-4 h-full w-full dark:bg-gray-900 bg-white rounded-lg p-6 flex-1 items-center justify-center transition-colors">
       <svg
         width={width}
         height={height}
-        className="bg-gray-950 rounded border border-gray-700"
+        className="dark:bg-gray-950 bg-gray-50 rounded border dark:border-gray-700 border-gray-300 w-full h-full min-h-[300px] transition-colors"
+        preserveAspectRatio="xMidYMid meet"
+        viewBox={`0 0 ${width} ${height}`}
       >
         {/* Y-axis */}
         <line
@@ -56,7 +58,7 @@ export const SortingVisualizer: React.FC<SortingVisualizerProps> = ({
           y1="20"
           x2="30"
           y2={height - 20}
-          stroke="#4b5563"
+          className="stroke-gray-300 dark:stroke-gray-600"
           strokeWidth="2"
         />
 
@@ -66,7 +68,7 @@ export const SortingVisualizer: React.FC<SortingVisualizerProps> = ({
           y1={height - 20}
           x2={width - 10}
           y2={height - 20}
-          stroke="#4b5563"
+          className="stroke-gray-300 dark:stroke-gray-600"
           strokeWidth="2"
         />
 
@@ -80,15 +82,15 @@ export const SortingVisualizer: React.FC<SortingVisualizerProps> = ({
                 y1={y}
                 x2={width - 10}
                 y2={y}
-                stroke="#1e293b"
+                className="stroke-gray-200 dark:stroke-gray-800"
                 strokeWidth="1"
                 strokeDasharray="4,4"
               />
               <text
-                x="5"
+                x="20"
                 y={y + 4}
                 fontSize="10"
-                fill="#94a3b8"
+                className="fill-gray-500 dark:fill-gray-400"
                 textAnchor="end"
               >
                 {percent}%
@@ -128,26 +130,6 @@ export const SortingVisualizer: React.FC<SortingVisualizerProps> = ({
           );
         })}
       </svg>
-
-      {/* Stats row */}
-      <div className="grid grid-cols-3 gap-4 text-sm">
-        <div className="bg-gray-800 p-3 rounded border border-gray-700">
-          <p className="text-gray-400 text-xs font-semibold">COMPARISONS</p>
-          <p className="text-xl font-bold text-indigo-400">
-            {frame.stats.comparisons}
-          </p>
-        </div>
-        <div className="bg-gray-800 p-3 rounded border border-gray-700">
-          <p className="text-gray-400 text-xs font-semibold">SWAPS</p>
-          <p className="text-xl font-bold text-blue-400">{frame.stats.swaps}</p>
-        </div>
-        <div className="bg-gray-800 p-3 rounded border border-gray-700">
-          <p className="text-gray-400 text-xs font-semibold">ACCESSES</p>
-          <p className="text-xl font-bold text-green-400">
-            {frame.stats.accesses}
-          </p>
-        </div>
-      </div>
     </div>
   );
 };

@@ -67,13 +67,13 @@ export const CustomArrayInput: React.FC<CustomArrayInputProps> = ({
   };
 
   return (
-    <div className="bg-gray-800 p-3 rounded-lg border border-gray-700">
+    <div className="dark:bg-gray-800 bg-gray-50 p-3 rounded-lg border dark:border-gray-700 border-gray-200">
       <button
         onClick={() => setIsExpanded(!isExpanded)}
-        className="w-full flex items-center justify-between text-sm font-semibold text-gray-300 hover:text-white transition-colors"
+        className="w-full flex items-center justify-between text-sm font-semibold dark:text-gray-300 text-gray-700 hover:text-white transition-colors"
       >
         <span>⌨️ Custom Array Input</span>
-        <span className="text-xs text-gray-400">
+        <span className="text-xs dark:text-gray-400 text-gray-600">
           {isExpanded ? '▼' : '▶'}
         </span>
       </button>
@@ -88,17 +88,17 @@ export const CustomArrayInput: React.FC<CustomArrayInputProps> = ({
               setError('');
             }}
             placeholder="Enter numbers separated by commas (e.g., 5, 2, 8, 1, 9)"
-            className="w-full px-3 py-2 bg-gray-900 border border-gray-600 rounded text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 font-mono resize-none"
+            className="w-full px-3 py-2 dark:bg-gray-900 bg-white border border-gray-600 rounded text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 font-mono resize-none"
             rows={3}
           />
 
           {/* Helper text */}
-          <div className="text-xs text-gray-400 flex items-center gap-2">
+          <div className="text-xs dark:text-gray-400 text-gray-600 flex items-center gap-2">
             <span>💡 Tip: Enter 1-200 integers (1-1000 each)</span>
             <button
               type="button"
               onClick={handleExample}
-              className="ml-auto px-2 py-1 bg-gray-700 hover:bg-gray-600 rounded text-xs text-gray-300 transition-colors"
+              className="ml-auto px-2 py-1 bg-gray-700 hover:bg-gray-600 rounded text-xs dark:text-gray-300 text-gray-700 transition-colors"
             >
               Example
             </button>
@@ -122,7 +122,7 @@ export const CustomArrayInput: React.FC<CustomArrayInputProps> = ({
             <button
               type="button"
               onClick={() => setIsExpanded(false)}
-              className="px-3 py-2 bg-gray-700 hover:bg-gray-600 text-gray-300 text-sm font-semibold rounded transition-colors"
+              className="px-3 py-2 bg-gray-700 hover:bg-gray-600 dark:text-gray-300 text-gray-700 text-sm font-semibold rounded transition-colors"
             >
               Cancel
             </button>

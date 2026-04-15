@@ -17,8 +17,8 @@ export const SearchingVisualizer: React.FC<SearchingVisualizerProps> = ({
 }) => {
   if (!frame) {
     return (
-      <div className="w-full bg-gray-900 rounded-lg flex items-center justify-center border border-gray-700 p-8">
-        <p className="text-gray-400">No animation data</p>
+      <div className="w-full h-80 dark:bg-gray-900 bg-white rounded-lg flex items-center justify-center border dark:border-gray-700 border-gray-200 p-8">
+        <p className="dark:text-gray-400 text-gray-500">No animation data</p>
       </div>
     );
   }
@@ -41,9 +41,8 @@ export const SearchingVisualizer: React.FC<SearchingVisualizerProps> = ({
   };
 
   return (
-    <div className="flex flex-col gap-4 bg-gray-900 rounded-lg p-6 border border-gray-700">
-      {/* Array visualization */}
-      <div className="flex gap-1 items-end justify-center flex-wrap bg-gray-950 rounded p-4 border border-gray-700" style={{ minHeight: '150px' }}>
+    <div className="flex flex-col gap-4 h-full w-full dark:bg-gray-900 bg-white rounded-lg p-6 flex-1 items-center justify-center transition-colors">
+      <div className="flex gap-1 items-end justify-center flex-wrap dark:bg-gray-950 bg-gray-50 rounded p-4 w-full h-full min-h-[300px] border dark:border-gray-700 border-gray-300 transition-colors">
         {array.map((value, index) => {
           const heightPercent = (value / maxValue) * 100;
           return (
@@ -59,22 +58,6 @@ export const SearchingVisualizer: React.FC<SearchingVisualizerProps> = ({
             </div>
           );
         })}
-      </div>
-
-      {/* Stats row */}
-      <div className="grid grid-cols-2 gap-4 text-sm">
-        <div className="bg-gray-800 p-3 rounded border border-gray-700">
-          <p className="text-gray-400 text-xs font-semibold">COMPARISONS</p>
-          <p className="text-xl font-bold text-indigo-400">
-            {frame.stats.comparisons}
-          </p>
-        </div>
-        <div className="bg-gray-800 p-3 rounded border border-gray-700">
-          <p className="text-gray-400 text-xs font-semibold">ACCESSES</p>
-          <p className="text-xl font-bold text-green-400">
-            {frame.stats.accesses}
-          </p>
-        </div>
       </div>
     </div>
   );
